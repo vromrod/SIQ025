@@ -1,0 +1,36 @@
+nombre: prueba
+unidad_tiempo: días
+moneda: €
+actividades:
+- id: abril
+  nombre: Producción de 50 mochilas en abril
+  precedentes: []
+  duracion: 30
+  reduccion_max: 0
+  coste: 0
+  coste_reduccion: 0
+  recurso: 0
+- id: mayo
+  nombre: 'Producción de 80 mochilas en mayo; pedidos del mes: 70 unidades'
+  precedentes: []
+  duracion: 31
+  reduccion_max: 0
+  coste: 0.0
+  coste_reduccion: 0.0
+  recurso: 0.0
+- id: junio
+  nombre: 'Producción de 120 mochilas en junio; pedidos del mes: 70 unidades'
+  precedentes: []
+  duracion: 30
+  reduccion_max: 0
+  coste: 0.0
+  coste_reduccion: 0.0
+  recurso: 0.0
+- id: julio
+  nombre: 'Producción de 100 mochilas en julio; pedidos del mes: 70 unidades'
+  precedentes: []
+  duracion: 31
+  reduccion_max: 0
+  coste: 0.0
+  coste_reduccion: 0.0
+  recurso: 0.0
