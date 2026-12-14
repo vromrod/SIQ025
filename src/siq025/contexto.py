@@ -4,7 +4,8 @@ import os
 from pathlib import Path
 
 from mcp.server.mcpserver import MCPServer
-
+from siq025 import modelo
+from siq025.modelo import Proyecto
 from siq025.modelo import Proyecto
 
 mcp = MCPServer("siq025")
@@ -21,3 +22,15 @@ def herramienta(fn):
 
 def error(msg: str, **extra) -> dict:
     return {"error": msg, "resumen": f"Error: {msg}", **extra}
+
+def calcular(fn, *args, **kw) -> dict:
+    """Valida el proyecto activo y ejecuta un cálculo sin modificarlo."""
+    if ACTIVO is None:
+        return error("No hay proyecto cargado; usa cargar_proyecto primero")
+    errores = modelo.validar(ACTIVO)
+    if errores:
+        return error("El proyecto no es válido", errores=errores)
+    try:
+        return fn(ACTIVO.model_copy(deep=True), *args, **kw)
+    except ValueError as e:
+        return error(str(e))
